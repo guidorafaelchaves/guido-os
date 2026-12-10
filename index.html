@@ -479,11 +479,15 @@
         <summary>Primeiro acesso · instalar no notebook (uma vez)</summary>
         <p>Baixe e revise o instalador. Abra o Windows PowerShell 5.1 como administrador e execute os comandos abaixo. O instalador registra os dois botões e cria atalhos na área de trabalho. Não inicia a manutenção automaticamente.</p>
         <p><a class="pc-maintenance-download" href="https://raw.githubusercontent.com/guidorafaelchaves/guido-os/9017b59145d808291e54cb59c7289177f2837a10/pc-maintenance/Install-GuidoMaintenance.ps1" download="Install-GuidoMaintenance.ps1">Baixar instalador (versão fixa)</a> · <a class="pc-maintenance-download" href="https://github.com/guidorafaelchaves/guido-os/blob/9017b59145d808291e54cb59c7289177f2837a10/pc-maintenance/Install-GuidoMaintenance.ps1" target="_blank" rel="noopener noreferrer">Revisar código-fonte</a></p>
-        <p>Se o navegador mostrar o código em vez de baixar, use Ctrl+S e salve como <code>Install-GuidoMaintenance.ps1</code> em Downloads (não como .txt).</p>
-        <pre id="guido-pc-install-command">$p = Join-Path $HOME 'Downloads\Install-GuidoMaintenance.ps1'
-Unblock-File -LiteralPath $p
+        <p>Não é necessário baixar manualmente: o primeiro comando baixa o arquivo para a pasta temporária e abre o código para revisão.</p>
+        <pre id="guido-pc-install-command">$p = Join-Path $env:TEMP 'Install-GuidoMaintenance.ps1'
+Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/guidorafaelchaves/guido-os/9017b59145d808291e54cb59c7289177f2837a10/pc-maintenance/Install-GuidoMaintenance.ps1' -OutFile $p -ErrorAction Stop
+notepad.exe $p</pre>
+        <button type="button" class="mini-button" onclick="navigator.clipboard.writeText(document.getElementById('guido-pc-install-command').textContent).then(()=>this.textContent='Copiado!').catch(()=>this.textContent='Selecione e copie o comando acima')">Copiar comando de download</button>
+        <p>Após revisar o código no Bloco de Notas, execute:</p>
+        <pre id="guido-pc-run-command">Unblock-File -LiteralPath $p
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $p</pre>
-        <button type="button" class="mini-button" onclick="navigator.clipboard.writeText(document.getElementById('guido-pc-install-command').textContent).then(()=>this.textContent='Copiado!').catch(()=>this.textContent='Selecione e copie o comando acima')">Copiar comando de instalação</button>
+        <button type="button" class="mini-button" onclick="navigator.clipboard.writeText(document.getElementById('guido-pc-run-command').textContent).then(()=>this.textContent='Copiado!').catch(()=>this.textContent='Selecione e copie o comando acima')">Copiar comando de instalação</button>
         <p>Execute apenas após revisar o código. Depois, clique no modo desejado e confirme a abertura do aplicativo e o UAC. A rotina profunda é opcional; não reinicia o PC à força.</p>
         <p>Relatórios: <code>%LOCALAPPDATA%\GuidoPCMaintenance\Logs</code>. Para desinstalar, execute o instalador com <code>-Uninstall</code>.</p>
       </details>
