@@ -1,4 +1,4 @@
-# Guido PC Maintenance 1.2 - Windows 10/11, Windows PowerShell 5.1
+# Guido PC Maintenance 1.2.1 - Windows 10/11, Windows PowerShell 5.1
 # Review before running. Run in an elevated Windows PowerShell.
 [CmdletBinding()]
 param([switch]$Uninstall)
@@ -200,54 +200,7 @@ try {
 $report = @'
 $ErrorActionPreference = 'Stop'
 $folder = Join-Path $env:LOCALAPPDATA 'GuidoPCMaintenance\Logs'
-$files = @(Get-ChildItem -LiteralPath $folder -File -Filter '*.txt' -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}_(daily|deep|update)\.txt
-param([string]$Uri)
-if ($args.Count -ne 0) { exit 2 }
-switch -Exact ($Uri) {
-    'guido-maintenance://daily/' { $mode = 'daily' }
-    'guido-maintenance://daily' { $mode = 'daily' }
-    'guido-maintenance://deep/' { $mode = 'deep' }
-    'guido-maintenance://deep' { $mode = 'deep' }
-    'guido-maintenance://update/' { $mode = 'update' }
-    'guido-maintenance://update' { $mode = 'update' }
-    'guido-maintenance://report/' { $mode = 'report' }
-    'guido-maintenance://report' { $mode = 'report' }
-    default { exit 2 }
-}
-$script = Join-Path $PSScriptRoot 'Maintenance.ps1'
-$ps = Join-Path $PSHOME 'powershell.exe'
-if ($mode -eq 'report') {
-    $reportScript = Join-Path $PSScriptRoot 'Report.ps1'
-    Start-Process -FilePath $ps -ArgumentList ('-NoProfile -NoExit -ExecutionPolicy RemoteSigned -File "{0}"' -f $reportScript)
-    return
-}
-# Only a fixed, locally installed script and an allowlisted mode can be launched.
-# UAC is intentionally required; no automatic elevation bypass.
-Start-Process -FilePath $ps -Verb RunAs -ArgumentList ('-NoProfile -NoExit -ExecutionPolicy RemoteSigned -File "{0}" -Mode {1}' -f $script,$mode)
-'@
-Set-Content -LiteralPath (Join-Path $root 'Maintenance.ps1') -Value $maintenance -Encoding UTF8
-Set-Content -LiteralPath (Join-Path $root 'Launch.ps1') -Value $launcher -Encoding UTF8
-Set-Content -LiteralPath (Join-Path $root 'Report.ps1') -Value $report -Encoding UTF8
-foreach ($key in @($protocol,"$protocol\shell","$protocol\shell\open","$protocol\shell\open\command")) {
-    New-Item -Path $key -Force | Out-Null
-}
-Set-Item -LiteralPath $protocol -Value 'URL:Guido PC Maintenance'
-New-ItemProperty -LiteralPath $protocol -Name 'URL Protocol' -Value '' -PropertyType String -Force | Out-Null
-$launchPath = Join-Path $root 'Launch.ps1'
-$command = '"{0}" -NoProfile -ExecutionPolicy RemoteSigned -File "{1}" "%1"' -f $psExe,$launchPath
-Set-Item -LiteralPath "$protocol\shell\open\command" -Value $command
-$ws = New-Object -ComObject WScript.Shell
-foreach ($entry in @(@{Name='Guido - Manutencao diaria';Mode='daily'},@{Name='Guido - Manutencao profunda';Mode='deep'},@{Name='Guido - Windows Update';Mode='update'},@{Name='Guido - Analise final';Mode='report'})) {
-    $shortcut = $ws.CreateShortcut((Join-Path $desktop ($entry.Name+'.lnk')))
-    $shortcut.TargetPath = $psExe
-    $shortcut.Arguments = '-NoProfile -ExecutionPolicy RemoteSigned -File "{0}" "guido-maintenance://{1}/"' -f $launchPath,$entry.Mode
-    $shortcut.WorkingDirectory = $root
-    $shortcut.Save()
-}
-Write-Host 'Instalacao concluida. Abra o Guido Command Center e clique no modo desejado.' -ForegroundColor Green
-Write-Host 'O navegador pode pedir permissao para abrir o aplicativo; o Windows solicitara UAC.'
-Write-Host 'Atalhos tambem foram criados na area de trabalho. Nenhuma manutencao foi iniciada.'
- } | Sort-Object LastWriteTime -Descending)
+$files = @(Get-ChildItem -LiteralPath $folder -File -Filter '*.txt' -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}_(daily|deep|update)\.txt$' } | Sort-Object LastWriteTime -Descending)
 if (-not $files.Count) {
     Write-Warning 'Nenhum relatorio encontrado. Execute uma manutencao primeiro.'
     return
@@ -293,16 +246,33 @@ switch -Exact ($Uri) {
     'guido-maintenance://deep' { $mode = 'deep' }
     'guido-maintenance://update/' { $mode = 'update' }
     'guido-maintenance://update' { $mode = 'update' }
+    'guido-maintenance://report/' { $mode = 'report' }
+    'guido-maintenance://report' { $mode = 'report' }
     default { exit 2 }
 }
 $script = Join-Path $PSScriptRoot 'Maintenance.ps1'
 $ps = Join-Path $PSHOME 'powershell.exe'
+if ($mode -eq 'report') {
+    $reportScript = Join-Path $PSScriptRoot 'Report.ps1'
+    Start-Process -FilePath $ps -ArgumentList ('-NoProfile -NoExit -ExecutionPolicy RemoteSigned -File "{0}"' -f $reportScript)
+    return
+}
 # Only a fixed, locally installed script and an allowlisted mode can be launched.
 # UAC is intentionally required; no automatic elevation bypass.
 Start-Process -FilePath $ps -Verb RunAs -ArgumentList ('-NoProfile -NoExit -ExecutionPolicy RemoteSigned -File "{0}" -Mode {1}' -f $script,$mode)
 '@
+# Validate all embedded scripts before replacing installed files.
+foreach ($entry in @(@{Name='Maintenance.ps1';Code=$maintenance},@{Name='Launch.ps1';Code=$launcher},@{Name='Report.ps1';Code=$report})) {
+    $tokens = $null
+    $parseErrors = $null
+    [void][System.Management.Automation.Language.Parser]::ParseInput($entry.Code,[ref]$tokens,[ref]$parseErrors)
+    if ($parseErrors.Count -gt 0) {
+        throw ("Sintaxe invalida em {0}: {1}" -f $entry.Name, (($parseErrors | ForEach-Object Message) -join '; '))
+    }
+}
 Set-Content -LiteralPath (Join-Path $root 'Maintenance.ps1') -Value $maintenance -Encoding UTF8
 Set-Content -LiteralPath (Join-Path $root 'Launch.ps1') -Value $launcher -Encoding UTF8
+Set-Content -LiteralPath (Join-Path $root 'Report.ps1') -Value $report -Encoding UTF8
 foreach ($key in @($protocol,"$protocol\shell","$protocol\shell\open","$protocol\shell\open\command")) {
     New-Item -Path $key -Force | Out-Null
 }
@@ -312,7 +282,7 @@ $launchPath = Join-Path $root 'Launch.ps1'
 $command = '"{0}" -NoProfile -ExecutionPolicy RemoteSigned -File "{1}" "%1"' -f $psExe,$launchPath
 Set-Item -LiteralPath "$protocol\shell\open\command" -Value $command
 $ws = New-Object -ComObject WScript.Shell
-foreach ($entry in @(@{Name='Guido - Manutencao diaria';Mode='daily'},@{Name='Guido - Manutencao profunda';Mode='deep'},@{Name='Guido - Windows Update';Mode='update'})) {
+foreach ($entry in @(@{Name='Guido - Manutencao diaria';Mode='daily'},@{Name='Guido - Manutencao profunda';Mode='deep'},@{Name='Guido - Windows Update';Mode='update'},@{Name='Guido - Analise final';Mode='report'})) {
     $shortcut = $ws.CreateShortcut((Join-Path $desktop ($entry.Name+'.lnk')))
     $shortcut.TargetPath = $psExe
     $shortcut.Arguments = '-NoProfile -ExecutionPolicy RemoteSigned -File "{0}" "guido-maintenance://{1}/"' -f $launchPath,$entry.Mode
