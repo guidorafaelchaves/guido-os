@@ -426,6 +426,24 @@
     .pc-maintenance-install pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; color: var(--text); }
     .pc-maintenance-download { color: var(--accent); text-decoration: underline; }
     @media(max-width:720px) { .pc-maintenance-actions { grid-template-columns: 1fr; } }
+
+    #guido-dot-executive { margin-bottom: 20px; padding: 22px; }
+    #guido-dot-executive h2 { margin: 8px 0; }
+    .dot-exec-actions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin: 15px 0; }
+    .dot-exec-button { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; text-align: left; gap: 6px; padding: 15px; border-radius: 14px; border: 1px solid var(--border); background: var(--panel2); font-weight: 700; }
+    .dot-exec-button:hover,.dot-exec-button:focus-visible { border-color: var(--accent); }
+    .dot-exec-button small { font-size: 12px; font-weight: 400; color: var(--muted); }
+    .dot-exec-primary { border-color: rgba(102,217,239,.5); color: var(--accent); }
+    .dot-exec-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 12px 0 18px; }
+    .dot-exec-metrics span { border: 1px solid var(--border); padding: 10px; border-radius: 10px; color: var(--muted); font-size: 13px; }
+    .dot-exec-setup { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .dot-exec-setup summary { color: var(--accent); cursor: pointer; font-weight: 600; }
+    .dot-exec-setup label { display: block; margin: 14px 0 5px; color: var(--text); }
+    .dot-exec-setup textarea,.dot-exec-config input { width: 100%; min-width: 0; border: 1px solid var(--border); background: var(--panel2); color: var(--text); border-radius: 10px; padding: 12px; font: inherit; }
+    .dot-exec-setup textarea { resize: vertical; }
+    .dot-exec-config { display: flex; gap: 8px; flex-wrap: wrap; }
+    .dot-exec-config input { flex: 1 1 250px; }
+    @media(max-width:720px) { .dot-exec-actions,.dot-exec-metrics { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -492,6 +510,84 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $p</pre>
         <p>Relatórios: <code>%LOCALAPPDATA%\GuidoPCMaintenance\Logs</code>. Para desinstalar, execute o instalador com <code>-Uninstall</code>.</p>
       </details>
     </section>
+
+    <section class="card" id="guido-dot-executive" aria-labelledby="guido-dot-title">
+      <div class="eyebrow">Guido OS · Inteligência executiva · dados privados</div>
+      <h2 id="guido-dot-title">◉ Dot Executive Intelligence <span class="tag">central de decisões</span></h2>
+      <p class="tiny">Cruze e-mails, agenda, documentos, receitas, investimentos, imóveis, despesas e obrigações com seu Dot no ChatGPT. Nenhum dado financeiro é publicado neste portal.</p>
+      <div class="dot-exec-actions">
+        <button type="button" class="dot-exec-button dot-exec-primary" id="dot-exec-run">⚡ Análise executiva agora <small>Copia o comando e abre o Dot; cole e envie na conversa.</small></button>
+        <a class="dot-exec-button" href="https://chatgpt.com/dots" target="_blank" rel="noopener noreferrer">◉ Abrir meu Dot <small>Relatórios, atividade e tarefas recorrentes</small></a>
+        <button type="button" class="dot-exec-button" id="dot-exec-report">▤ Último relatório privado <small>Abre o endereço configurado neste navegador</small></button>
+      </div>
+      <div class="dot-exec-metrics" aria-label="Setores monitorados">
+        <span>✉ E-mails e pendências</span><span>◷ Agenda e prazos</span><span>↗ Investimentos e proventos</span><span>⌂ Imóveis e aluguéis</span><span>↙ Receitas e recebíveis</span><span>↗ Despesas e obrigações</span>
+      </div>
+      <details id="dot-exec-setup" class="dot-exec-setup">
+        <summary>Configuração inicial · comandos e relatório privado</summary>
+        <p>Use o primeiro botão para copiar a análise e abrir o Dot. Não há envio automático pelo portal. Para receber a análise diariamente, envie também as instruções de rotina ao Dot e confira os agendamentos na conversa.</p>
+        <label for="dot-exec-prompt">Comando de análise integrada</label>
+        <textarea id="dot-exec-prompt" readonly rows="7">Execute agora minha revisão executiva integrada. Consulte as fontes privadas autorizadas: Gmail, Google Agenda, Drive e registros financeiros e patrimoniais disponíveis. Use o fuso America/Recife. Compare desde a última revisão bem-sucedida; se não houver histórico, examine os últimos 7 dias, pendências anteriores identificáveis, o mês corrente e os próximos 30 dias. Não presuma que leu fontes indisponíveis.
+
+Entregue: (1) resumo executivo e 5 ações prioritárias; (2) mensagens urgentes e sem resposta, cruzadas com compromissos, anexos e prazos; (3) agenda de hoje, próximos 7 dias e conflitos; (4) receitas efetivamente recebidas, valores a receber, despesas pagas e obrigações a vencer/vencidas, separados por pessoa ou empresa e categoria; (5) investimentos: dividendos, JCP, rendimentos, aportes e vendas separados de renda, sem duplicar créditos; (6) imóveis: aluguéis previstos e recebidos, atrasos, despesas, tributos, contratos e resultado líquido por imóvel; (7) caixa projetado para 7, 30 e 90 dias, com premissas; (8) riscos, oportunidades e decisões pendentes. Separe realizado, previsto, estimado e não verificado. Nunca trate transferências entre contas próprias, aportes, resgates, vendas de ativos ou valorização como receita recorrente. Concilie comprovantes, extratos e e-mails antes de afirmar pagamento; indique divergências e documentos faltantes. Não some patrimônios, receitas ou saldos duplicados. Apresente data de corte, fonte ou link verificável por item relevante e escopo consultado. Priorize prazos jurídicos e financeiros, mas não calcule prazo processual definitivo sem conferir a fonte oficial.
+
+Se houver relatório ou planilha privada que eu tenha autorizado a atualizar, registre esta revisão nela e apresente seu link. Caso contrário, responda na conversa. Mantenha dados pessoais, financeiros e jurídicos exclusivamente em ambientes privados. Não publique em GitHub ou páginas públicas. Não envie mensagens, faça pagamentos, negocie ativos, movimente dinheiro, protocole documentos ou altere compromissos sem minha aprovação específica.</textarea>
+        <button type="button" class="mini-button" id="dot-exec-copy">Copiar análise</button>
+        <label for="dot-exec-recurring">Rotina permanente sugerida (7h, semanal e mensal)</label>
+        <textarea id="dot-exec-recurring" readonly rows="5">Assuma a responsabilidade contínua de revisão executiva descrita no comando de análise integrada. Configure uma revisão diária às 7h (America/Recife), uma revisão semanal às segundas e um fechamento mensal no primeiro dia do mês, se sua função de agendamento permitir. Verifique fontes autorizadas, destaque novidades desde a última execução e mantenha uma lista de pendências abertas e resolvidas. Avise sobre urgências identificadas, conflitos, vencimentos e divergências. Em cada relatório indique data, fontes consultadas e lacunas; não invente valores. Peça que eu indique um único documento ou planilha privada para manter o histórico se ainda não houver. Não publique dados no site público. Não execute ações externas sensíveis sem minha aprovação. Confirme quais tarefas foram realmente agendadas, seus horários e quais fontes estão disponíveis.</textarea>
+        <button type="button" class="mini-button" id="dot-exec-copy-recurring">Copiar rotina permanente</button>
+        <p>Depois que o Dot criar ou indicar um relatório privado, guarde seu link aqui. Aceita links HTTPS do Google Drive, Google Docs ou ChatGPT. O endereço fica somente no armazenamento local do navegador; não é enviado ao GitHub. Mantenha as permissões do documento restritas.</p>
+        <label for="dot-exec-report-url">Endereço do relatório privado</label>
+        <div class="dot-exec-config"><input id="dot-exec-report-url" type="url" placeholder="https://docs.google.com/..." autocomplete="off"><button type="button" class="mini-button" id="dot-exec-save">Salvar</button><button type="button" class="mini-button" id="dot-exec-clear">Remover</button></div>
+      </details>
+      <p class="tiny" id="dot-exec-status" role="status" aria-live="polite">Conecte as fontes privadas no ChatGPT. Este portal não tem acesso direto a suas contas.</p>
+    </section>
+    <script>
+      (() => {
+        const byId = id => document.getElementById(id);
+        const key = 'guido-dot-private-report-v1';
+        const status = message => { byId('dot-exec-status').textContent = message; };
+        const allowed = value => {
+          try {
+            const url = new URL(value);
+            return url.protocol === 'https:' && !url.username && !url.password && !url.port &&
+              ['docs.google.com','drive.google.com','chatgpt.com'].includes(url.hostname) ? url.href : '';
+          } catch (_) { return ''; }
+        };
+        const copy = id => {
+          const field = byId(id);
+          if (!navigator.clipboard || !navigator.clipboard.writeText) {
+            byId('dot-exec-setup').open = true; field.focus(); field.select();
+            status('Selecione e copie manualmente o comando com Ctrl+C.'); return;
+          }
+          navigator.clipboard.writeText(field.value).then(() => status('Comando copiado. Cole e envie na conversa do Dot.')).catch(() => {
+            byId('dot-exec-setup').open = true; field.focus(); field.select();
+            status('Não foi possível copiar automaticamente. Use Ctrl+C no texto selecionado.');
+          });
+        };
+        byId('dot-exec-run').addEventListener('click', () => {
+          copy('dot-exec-prompt');
+          window.open('https://chatgpt.com/dots','_blank','noopener,noreferrer');
+        });
+        byId('dot-exec-copy').addEventListener('click', () => copy('dot-exec-prompt'));
+        byId('dot-exec-copy-recurring').addEventListener('click', () => copy('dot-exec-recurring'));
+        try { byId('dot-exec-report-url').value = allowed(localStorage.getItem(key) || ''); } catch (_) {}
+        byId('dot-exec-save').addEventListener('click', () => {
+          const url = allowed(byId('dot-exec-report-url').value.trim());
+          if (!url) { status('Informe um endereço HTTPS válido do Google Drive, Docs ou ChatGPT.'); return; }
+          try { localStorage.setItem(key,url); status('Endereço privado salvo neste navegador.'); } catch (_) { status('O navegador bloqueou o armazenamento local.'); }
+        });
+        byId('dot-exec-clear').addEventListener('click', () => {
+          try { localStorage.removeItem(key); } catch (_) {}
+          byId('dot-exec-report-url').value = ''; status('Endereço removido da configuração local.');
+        });
+        byId('dot-exec-report').addEventListener('click', () => {
+          let url = ''; try { url = allowed(localStorage.getItem(key) || ''); } catch (_) {}
+          if (url) window.open(url,'_blank','noopener,noreferrer');
+          else { byId('dot-exec-setup').open = true; byId('dot-exec-report-url').focus(); status('Configure primeiro o link de seu relatório privado.'); }
+        });
+      })();
+    </script>
 
     <main class="grid">
       <section class="card span-12">
