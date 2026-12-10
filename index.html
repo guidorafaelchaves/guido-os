@@ -516,6 +516,7 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $p</pre>
       <h2 id="guido-dot-title">◉ Dot Executive Intelligence <span class="tag">central de decisões</span></h2>
       <p class="tiny">Cruze e-mails, agenda, documentos, receitas, investimentos, imóveis, despesas e obrigações com seu Dot no ChatGPT. Nenhum dado financeiro é publicado neste portal.</p>
       <div class="dot-exec-actions">
+        <a class="dot-exec-button" id="dot-private-central" href="https://guido-central-missoes.guidorafaelchaves.chatgpt.site" target="_blank" rel="noopener noreferrer">Abrir central privada <small>Clientes recorrentes, recebíveis, débitos e missões</small></a>
         <button type="button" class="dot-exec-button dot-exec-primary" id="dot-exec-run">⚡ Análise executiva agora <small>Copia o comando e abre o Dot; cole e envie na conversa.</small></button>
         <a class="dot-exec-button" href="https://chatgpt.com/dots" target="_blank" rel="noopener noreferrer">◉ Abrir meu Dot <small>Relatórios, atividade e tarefas recorrentes</small></a>
         <button type="button" class="dot-exec-button" id="dot-exec-report">▤ Último relatório privado <small>Abre o endereço configurado neste navegador</small></button>
@@ -526,6 +527,11 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $p</pre>
       <details id="dot-exec-setup" class="dot-exec-setup">
         <summary>Configuração inicial · comandos e relatório privado</summary>
         <p>Use o primeiro botão para copiar a análise e abrir o Dot. Não há envio automático pelo portal. Para receber a análise diariamente, envie também as instruções de rotina ao Dot e confira os agendamentos na conversa.</p>
+        <label for="dot-exec-mode">Foco da próxima análise</label>
+        <select id="dot-exec-mode"><option value="geral">Geral: caixa, compromissos e missões</option><option value="caixa">Caixa: clientes recorrentes e Asaas</option><option value="missoes">Missões: agenda, prazos e decisões</option></select>
+        <label for="dot-exec-period">Horizonte prioritário</label>
+        <select id="dot-exec-period"><option value="7">Próximos 7 dias</option><option value="30">Próximos 30 dias</option><option value="90">Próximos 90 dias</option></select>
+        <p>A preferência de foco e horizonte fica neste navegador. Nenhuma cobrança ou dado de cliente deve ser colado nesta página pública.</p>
         <label for="dot-exec-prompt">Comando de análise integrada</label>
         <textarea id="dot-exec-prompt" readonly rows="7">Execute agora minha revisão executiva integrada. Consulte as fontes privadas autorizadas: Gmail, Google Agenda, Drive e registros financeiros e patrimoniais disponíveis. Use o fuso America/Recife. Compare desde a última revisão bem-sucedida; se não houver histórico, examine os últimos 7 dias, pendências anteriores identificáveis, o mês corrente e os próximos 30 dias. Não presuma que leu fontes indisponíveis.
 
@@ -554,6 +560,29 @@ Se houver relatório ou planilha privada que eu tenha autorizado a atualizar, re
               ['docs.google.com','drive.google.com','chatgpt.com'].includes(url.hostname) ? url.href : '';
           } catch (_) { return ''; }
         };
+        const prefKey = 'guido-dot-review-preferences-v2';
+        const mode = byId('dot-exec-mode'), period = byId('dot-exec-period');
+        const basePrompt = byId('dot-exec-prompt').value;
+        const modes = {
+          geral: 'Comece pelas 3 decisões mais importantes; depois detalhe caixa, agenda e missões.',
+          caixa: 'Comece por cobranças recorrentes, atrasos e conciliação do Asaas. Separe cobrança, pagamento confirmado e crédito líquido. Diga se só dispõe de uma exportação antiga e informe a data. Não trate transferência para o banco como nova receita.',
+          missoes: 'Comece por agenda e prazos verificados. Separe compromisso, aviso sem prazo confirmado e missão sugerida. Mostre apenas o que realmente exige ação.'
+        };
+        try {
+          const pref = JSON.parse(localStorage.getItem(prefKey) || '{}');
+          if (Object.hasOwn(modes,pref.mode)) mode.value=pref.mode;
+          if (['7','30','90'].includes(pref.period)) period.value=pref.period;
+        } catch (_) {}
+        const refreshPrompt = () => {
+          const focus = Object.hasOwn(modes,mode.value) ? modes[mode.value] : modes.geral;
+          const days = ['7','30','90'].includes(period.value) ? period.value : '7';
+          byId('dot-exec-prompt').value = basePrompt + '\n\nFoco desta rodada: ' + focus + ' Priorize o horizonte de ' + days + ' dias. A central privada pode conter registros locais do navegador; não afirme que os leu sem uma fonte acessível nesta conversa.';
+        };
+        for (const el of [mode,period]) el.addEventListener('change', () => {
+          refreshPrompt();
+          try {localStorage.setItem(prefKey,JSON.stringify({mode:mode.value,period:period.value}));status('Preferência salva neste navegador.');} catch (_) {status('Preferência aplicada para esta sessão.');}
+        });
+        refreshPrompt();
         const copy = id => {
           const field = byId(id);
           if (!navigator.clipboard || !navigator.clipboard.writeText) {
