@@ -3,6 +3,7 @@
 [CmdletBinding()]
 param([switch]$Uninstall)
 $ErrorActionPreference = 'Stop'
+if ($PSVersionTable.PSEdition -ne 'Desktop') { throw 'Use Windows PowerShell 5.1, nao PowerShell 7.' }
 $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
 $principal = New-Object Security.Principal.WindowsPrincipal($identity)
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
@@ -195,7 +196,9 @@ Start-Process -FilePath $ps -Verb RunAs -ArgumentList ('-NoProfile -NoExit -Exec
 '@
 Set-Content -LiteralPath (Join-Path $root 'Maintenance.ps1') -Value $maintenance -Encoding UTF8
 Set-Content -LiteralPath (Join-Path $root 'Launch.ps1') -Value $launcher -Encoding UTF8
-New-Item -Path "$protocol\shell\open\command" -Force | Out-Null
+foreach ($key in @($protocol,"$protocol\shell","$protocol\shell\open","$protocol\shell\open\command")) {
+    New-Item -Path $key -Force | Out-Null
+}
 Set-Item -LiteralPath $protocol -Value 'URL:Guido PC Maintenance'
 New-ItemProperty -LiteralPath $protocol -Name 'URL Protocol' -Value '' -PropertyType String -Force | Out-Null
 $launchPath = Join-Path $root 'Launch.ps1'
