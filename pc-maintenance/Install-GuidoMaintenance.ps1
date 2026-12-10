@@ -1,4 +1,4 @@
-# Guido PC Maintenance 1.0 - Windows 10/11, Windows PowerShell 5.1
+# Guido PC Maintenance 1.1 - Windows 10/11, Windows PowerShell 5.1
 # Review before running. Run in an elevated Windows PowerShell.
 [CmdletBinding()]
 param([switch]$Uninstall)
@@ -18,7 +18,7 @@ $desktop = [Environment]::GetFolderPath('Desktop')
 $psExe = Join-Path $PSHOME 'powershell.exe'
 if ($Uninstall) {
     if (Test-Path $protocol) { Remove-Item -LiteralPath $protocol -Recurse -Force }
-    foreach ($name in @('Guido - Manutencao diaria.lnk','Guido - Manutencao profunda.lnk')) {
+    foreach ($name in @('Guido - Manutencao diaria.lnk','Guido - Manutencao profunda.lnk','Guido - Windows Update.lnk')) {
         $p = Join-Path $desktop $name
         if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force }
     }
@@ -34,7 +34,7 @@ if ($Uninstall) {
 New-Item -ItemType Directory -Path $root -Force | Out-Null
 $maintenance = @'
 [CmdletBinding()]
-param([ValidateSet('daily','deep')][string]$Mode = 'daily')
+param([ValidateSet('daily','deep','update')][string]$Mode = 'daily')
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
@@ -96,6 +96,25 @@ try {
     Start-Transcript -Path $log | Out-Null
     $logging = $true
     Write-Host "GUIDO PC MAINTENANCE | $Mode | $(Get-Date)" -ForegroundColor Green
+    if ($Mode -eq 'update') {
+        Step 'Windows Update - procurar atualizacoes de software' {
+            $session = New-Object -ComObject Microsoft.Update.Session
+            $session.ClientApplicationID = 'Guido PC Maintenance'
+            $searcher = $session.CreateUpdateSearcher()
+            $searcher.Online = $true
+            $result = $searcher.Search("IsInstalled=0 and IsHidden=0 and Type='Software'")
+            if ([int]$result.ResultCode -ne 2) { Alert "Pesquisa retornou codigo $($result.ResultCode); o resultado pode estar incompleto." }
+            Write-Host "Atualizacoes disponiveis: $($result.Updates.Count)"
+            foreach ($update in $result.Updates) { Write-Host (" - " + $update.Title) }
+            $systemInfo = New-Object -ComObject Microsoft.Update.SystemInfo
+            if ($systemInfo.RebootRequired) { Alert 'Windows Update indica reinicio pendente.' }
+        }
+        Write-Host "Concluido: $script:failures etapa(s) com erro; $script:warnings alerta(s)."
+        Write-Host "Relatorio: $log"
+        Write-Host 'Nenhuma atualizacao foi instalada automaticamente. Revise no Windows Update.'
+        Start-Process 'ms-settings:windowsupdate'
+        return
+    }
     $before = $null
     Step 'Diagnostico inicial' {
         $script:before = FreeGB
@@ -186,6 +205,8 @@ switch -Exact ($Uri) {
     'guido-maintenance://daily' { $mode = 'daily' }
     'guido-maintenance://deep/' { $mode = 'deep' }
     'guido-maintenance://deep' { $mode = 'deep' }
+    'guido-maintenance://update/' { $mode = 'update' }
+    'guido-maintenance://update' { $mode = 'update' }
     default { exit 2 }
 }
 $script = Join-Path $PSScriptRoot 'Maintenance.ps1'
@@ -205,7 +226,7 @@ $launchPath = Join-Path $root 'Launch.ps1'
 $command = '"{0}" -NoProfile -ExecutionPolicy RemoteSigned -File "{1}" "%1"' -f $psExe,$launchPath
 Set-Item -LiteralPath "$protocol\shell\open\command" -Value $command
 $ws = New-Object -ComObject WScript.Shell
-foreach ($entry in @(@{Name='Guido - Manutencao diaria';Mode='daily'},@{Name='Guido - Manutencao profunda';Mode='deep'})) {
+foreach ($entry in @(@{Name='Guido - Manutencao diaria';Mode='daily'},@{Name='Guido - Manutencao profunda';Mode='deep'},@{Name='Guido - Windows Update';Mode='update'})) {
     $shortcut = $ws.CreateShortcut((Join-Path $desktop ($entry.Name+'.lnk')))
     $shortcut.TargetPath = $psExe
     $shortcut.Arguments = '-NoProfile -ExecutionPolicy RemoteSigned -File "{0}" "guido-maintenance://{1}/"' -f $launchPath,$entry.Mode
