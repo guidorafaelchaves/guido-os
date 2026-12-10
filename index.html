@@ -492,22 +492,22 @@
       <div class="pc-maintenance-actions">
         <a class="pc-maintenance-button pc-maintenance-daily" href="guido-maintenance://daily/">⚡ Manutenção diária <small>Limpeza + proteção + diagnóstico</small></a>
         <a class="pc-maintenance-button" href="guido-maintenance://deep/" onclick="return confirm('A manutenção profunda pode demorar e consumir recursos. Conecte o notebook à tomada. Deseja iniciar?')">🛠️ Manutenção profunda <small>Verificação completa + reparo + disco</small></a>
-        <a class="pc-maintenance-button" href="ms-settings:windowsupdate">↻ Windows Update <small>Verificar atualizações do sistema</small></a>
+        <a class="pc-maintenance-button" href="guido-maintenance://update/">↻ Windows Update <small>Pesquisar atualizações pelo PowerShell</small></a>
       </div>
       <details class="pc-maintenance-install">
-        <summary>Primeiro acesso · instalar no notebook (uma vez)</summary>
-        <p>Baixe e revise o instalador. Abra o Windows PowerShell 5.1 como administrador e execute os comandos abaixo. O instalador registra os dois botões e cria atalhos na área de trabalho. Não inicia a manutenção automaticamente.</p>
-        <p><a class="pc-maintenance-download" href="https://raw.githubusercontent.com/guidorafaelchaves/guido-os/9017b59145d808291e54cb59c7289177f2837a10/pc-maintenance/Install-GuidoMaintenance.ps1" download="Install-GuidoMaintenance.ps1">Baixar instalador (versão fixa)</a> · <a class="pc-maintenance-download" href="https://github.com/guidorafaelchaves/guido-os/blob/9017b59145d808291e54cb59c7289177f2837a10/pc-maintenance/Install-GuidoMaintenance.ps1" target="_blank" rel="noopener noreferrer">Revisar código-fonte</a></p>
+        <summary>Primeiro acesso · instalar ou atualizar a ponte local (v1.1)</summary>
+        <p>Baixe e revise o instalador. Abra o Windows PowerShell 5.1 como administrador e execute os comandos abaixo. O instalador registra os três botões e cria atalhos na área de trabalho. Não inicia a manutenção automaticamente.</p>
+        <p><a class="pc-maintenance-download" href="https://raw.githubusercontent.com/guidorafaelchaves/guido-os/1e28598ba4d5ca0da17f8f756f28d70d0e49cb07/pc-maintenance/Install-GuidoMaintenance.ps1" download="Install-GuidoMaintenance.ps1">Baixar instalador (versão fixa)</a> · <a class="pc-maintenance-download" href="https://github.com/guidorafaelchaves/guido-os/blob/1e28598ba4d5ca0da17f8f756f28d70d0e49cb07/pc-maintenance/Install-GuidoMaintenance.ps1" target="_blank" rel="noopener noreferrer">Revisar código-fonte</a></p>
         <p>Não é necessário baixar manualmente: o primeiro comando baixa o arquivo para a pasta temporária e abre o código para revisão.</p>
         <pre id="guido-pc-install-command">$p = Join-Path $env:TEMP 'Install-GuidoMaintenance.ps1'
-Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/guidorafaelchaves/guido-os/9017b59145d808291e54cb59c7289177f2837a10/pc-maintenance/Install-GuidoMaintenance.ps1' -OutFile $p -ErrorAction Stop
+Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/guidorafaelchaves/guido-os/1e28598ba4d5ca0da17f8f756f28d70d0e49cb07/pc-maintenance/Install-GuidoMaintenance.ps1' -OutFile $p -ErrorAction Stop
 notepad.exe $p</pre>
         <button type="button" class="mini-button" onclick="navigator.clipboard.writeText(document.getElementById('guido-pc-install-command').textContent).then(()=>this.textContent='Copiado!').catch(()=>this.textContent='Selecione e copie o comando acima')">Copiar comando de download</button>
         <p>Após revisar o código no Bloco de Notas, execute:</p>
         <pre id="guido-pc-run-command">Unblock-File -LiteralPath $p
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $p</pre>
         <button type="button" class="mini-button" onclick="navigator.clipboard.writeText(document.getElementById('guido-pc-run-command').textContent).then(()=>this.textContent='Copiado!').catch(()=>this.textContent='Selecione e copie o comando acima')">Copiar comando de instalação</button>
-        <p>Execute apenas após revisar o código. Depois, clique no modo desejado e confirme a abertura do aplicativo e o UAC. A rotina profunda é opcional; não reinicia o PC à força.</p>
+        <p>Execute apenas após revisar o código. Depois, clique no modo desejado e confirme a abertura do aplicativo e o UAC. O Windows Update pesquisa atualizações e abre as configurações sem instalar automaticamente. A rotina profunda é opcional; não reinicia o PC à força.</p>
         <p>Relatórios: <code>%LOCALAPPDATA%\GuidoPCMaintenance\Logs</code>. Para desinstalar, execute o instalador com <code>-Uninstall</code>.</p>
       </details>
     </section>
