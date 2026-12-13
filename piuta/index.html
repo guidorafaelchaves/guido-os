@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#24180f">
+  <meta name="description" content="Retiro Piutá — Crônicas da Mata Viva. Um RPG de experiências ambientais, espirituais e artísticas.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <title>Retiro Piutá · Crônicas da Mata Viva</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0,#503b24 0,transparent 60%),#17110d;color:#f0dfbd;font-family:system-ui,-apple-system,Segoe UI,sans-serif}.loading{width:min(88vw,420px);padding:32px 24px;text-align:center;border:1px solid #9b7445;background:#261b12;box-shadow:inset 0 0 0 5px #1b130e,0 20px 70px #0008}.loading img{width:76px;height:76px}.loading h1{font:36px Georgia,serif;color:#f2d49a;margin:14px 0 6px}.loading p{color:#cbb58f;font-size:14px}.bar{height:3px;background:#4b3825;margin:22px 0 14px;overflow:hidden}.bar:after{content:"";display:block;height:100%;width:35%;background:#e2bb76;animation:load 1.4s ease-in-out infinite alternate}@keyframes load{to{transform:translateX(190%)}}small{color:#aa9168;letter-spacing:.16em;text-transform:uppercase;font-size:10px}.error{color:#f2d49a;line-height:1.5}
+  </style>
+</head>
+<body>
+  <main class="loading" aria-live="polite">
+    <img src="./icon.svg" alt="Símbolo do Retiro Piutá">
+    <h1>Retiro Piutá</h1>
+    <p>Preparando as Crônicas da Mata Viva…</p>
+    <div class="bar"></div>
+    <small>A Jornada dos Elementos</small>
+  </main>
+  <script>
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+    (async()=>{
+      if (!('DecompressionStream' in window)) throw new Error('Atualize o navegador para abrir esta experiência. Recomendamos Chrome ou Safari recentes.');
+      const names=Array.from({length:11},(_,i)=>'app.'+i+'.txt');
+      const parts=await Promise.all(names.map(async name=>{const r=await fetch('./'+name);if(!r.ok)throw new Error('Não foi possível carregar uma parte da experiência.');return r.text();}));
+      const binary=atob(parts.join(''));
+      const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+      const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      const html=await new Response(stream).text();
+      document.open();document.write(html);document.close();
+    })().catch(err=>{
+      const box=document.querySelector('.loading');
+      box.innerHTML='<img src="./icon.svg" alt=""><h1>O portal está quase pronto</h1><p class="error">'+String(err.message||err)+'</p><p>Confira sua conexão e tente novamente. Depois do primeiro carregamento, a experiência poderá funcionar offline.</p><button onclick="location.reload()" style="background:#e2bb76;color:#24180f;border:0;padding:12px 20px;font-weight:700">Tentar novamente</button>';
+    });
+  </script>
+</body>
+</html>
