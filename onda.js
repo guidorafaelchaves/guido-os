@@ -9,7 +9,7 @@
     const ratio=Math.min(devicePixelRatio || 1,2);
     canvas.width=Math.round(w*ratio); canvas.height=Math.round(h*ratio);
     ctx.scale(w*ratio/760,h*ratio/340);
-    const glow=ctx.createRadialGradient(485,178,0,485,178,269);
+    const glow=ctx.createRadialGradient(485,178,0,485,178,168);
     glow.addColorStop(0,'#0d6fc035');
     glow.addColorStop(1,'#095f9600');
     ctx.fillStyle=glow;
