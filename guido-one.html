@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#090e18">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Guido One | Guido CS</title>
+  <link rel="icon" href="./marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./barra.css">
+  <script src="./barra.js" defer></script>
+  <link rel="stylesheet" href="./portal.css">
+  <link rel="stylesheet" href="./inventario.css">
+  <script src="./assistente.js" defer></script>
+  <script src="./inventario.js" defer></script>
+  <script src="./guido-one.js" defer></script>
+</head>
+<body>
+<div class="cs-bar">
+  <div class="cs-inner">
+    <a class="cs-logo" href="./" aria-label="Guido CS • Portal"><img src="./marca.svg" alt="" width="35" height="35"><span>Guido <b>CS</b></span></a>
+    <div class="cs-links" role="navigation" aria-label="Guido CS">
+      <a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>Portal</a>
+      <a href="./guido-one.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></svg>Guido One</a>
+      <a href="./comandos.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 6 6 6-6 6m8 0h7"/></svg>Comandos</a>
+      <a href="./central.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/></svg><span>Central<span class="cs-long"> de Controle</span></span></a>
+    </div>
+    <div class="cs-end"><span class="cs-time" title="Horário de Recife"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M12 7v5l3.5 2"/></svg><time></time></span><span class="cs-monogram" aria-hidden="true">GC</span></div>
+  </div>
+</div>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M3.5 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M10 4c1.2 6.6 2.5 7.9 9 9-6.5 1.3-7.8 2.7-9 9-1.2-6.3-2.6-7.7-9-9 6.4-1.1 7.8-2.4 9-9ZM19 1v6m3-3h-6"/></symbol>
+  <symbol id="glass" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="currentColor"/><ellipse cx="12" cy="12" rx="10.7" ry="5.4" transform="rotate(-42 12 12)"/><ellipse cx="12" cy="12" rx="10.7" ry="5.4" transform="rotate(42 12 12)"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5.2 4.7 9.2 8.5 11 3.8-1.8 8.5-5.8 8.5-11V5ZM8.5 11.5l2.5 2.6 4.6-5"/></symbol>
+  <symbol id="pc" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2.4"/><path d="M12 17v4m-4 0h8M5 10h3l2-4 3 8 2-4h4"/></symbol>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5Z"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 5c0-1-.8-2-2-2H5c-1 0-2 1-2 2v8c0 1.2.8 2 2 2"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 0v6h6M8 12h7m-7 4h5"/></symbol>
+  <symbol id="image" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="3"/><circle cx="8" cy="8.5" r="1.8"/><path d="m3 18 5-5 3 3 5-6 5 6"/></symbol>
+  <symbol id="video" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="m10 8 6 4-6 4Z"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M2 7V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></symbol>
+  <symbol id="save-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+</svg>
+<main class="wrap one">
+  <div class="intro">
+    <div>
+      <div class="eyeline">Acervo digital</div>
+      <h1>Guido One</h1>
+      <p>Faça um inventário das suas pastas do Windows ou de um disco externo. Selecione uma pasta por categoria para começar.</p>
+    </div>
+    <img src="./pasta.svg" alt="">
+  </div>
+  <div class="inventory">
+    <section class="panel" aria-labelledby="folders">
+      <div class="heading-row"><h2 id="folders">Minhas pastas</h2><span class="privacy"><svg class="ic" aria-hidden="true"><use href="#shield"/></svg> Somente leitura</span></div>
+      <div class="source cyan" id="documents">
+        <span class="source-icon"><svg class="ic" aria-hidden="true"><use href="#file"/></svg></span>
+        <div class="source-desc"><h3>Documentos</h3><p>Nenhuma pasta selecionada</p><div class="count"></div></div>
+        <button data-folder="documents" type="button" class="secondary" aria-label="Selecionar pasta de Documentos"><svg class="ic" aria-hidden="true"><use href="#folder"/></svg> <span>Selecionar</span></button>
+      </div>
+      <div class="source violet" id="pictures">
+        <span class="source-icon"><svg class="ic" aria-hidden="true"><use href="#image"/></svg></span>
+        <div class="source-desc"><h3>Imagens</h3><p>Nenhuma pasta selecionada</p><div class="count"></div></div>
+        <button data-folder="pictures" type="button" class="secondary" aria-label="Selecionar pasta de Imagens"><svg class="ic" aria-hidden="true"><use href="#folder"/></svg> <span>Selecionar</span></button>
+      </div>
+      <div class="source mint" id="videos">
+        <span class="source-icon"><svg class="ic" aria-hidden="true"><use href="#video"/></svg></span>
+        <div class="source-desc"><h3>Vídeos</h3><p>Nenhuma pasta selecionada</p><div class="count"></div></div>
+        <button data-folder="videos" type="button" class="secondary" aria-label="Selecionar pasta de Vídeos"><svg class="ic" aria-hidden="true"><use href="#folder"/></svg> <span>Selecionar</span></button>
+      </div>
+      <input type="file" id="folder-input" webkitdirectory multiple hidden>
+      <div class="feedback"><span id="feedback" role="status">A leitura inclui as subpastas. Use pastas separadas para evitar contagem dupla.</span><button class="text-button" type="button" id="cancel" hidden>Cancelar leitura</button></div>
+      <button type="button" id="alternate" class="text-button" hidden>Usar seletor alternativo</button>
+    </section>
+    <section class="panel summary" aria-labelledby="totals">
+      <div class="heading-row"><h2 id="totals">Inventário local</h2><button id="clear" class="text-button" type="button" hidden>Limpar painel</button></div>
+      <strong id="size">—</strong>
+      <div class="distribution" aria-hidden="true"><progress id="docs-bar" max="1" value="0"></progress><progress id="pics-bar" max="1" value="0"></progress><progress id="movies-bar" max="1" value="0"></progress></div>
+      <dl>
+        <div><dt>Pastas selecionadas</dt><dd id="coverage">0 de 3</dd></div>
+        <div><dt>Arquivos listados</dt><dd id="entries">—</dd></div>
+        <div><dt>Possíveis repetições</dt><dd id="duplicates">—</dd></div>
+        <div><dt>Falhas de leitura</dt><dd id="failures">—</dd></div>
+      </dl>
+      <button type="button" id="analyze" class="primary" disabled><svg class="ic" aria-hidden="true"><use href="#spark"/></svg> Preparar análise com IA</button>
+      <button type="button" id="download" class="secondary" disabled><svg class="ic" aria-hidden="true"><use href="#save-icon"/></svg> Baixar resumo</button>
+    </section>
+  </div>
+  <details class="panel" id="matches" hidden>
+    <summary>Conferir possíveis repetições</summary>
+    <p>Lista local dos primeiros 50 grupos com nome e tamanho iguais. Somente a comparação do conteúdo confirmaria se são cópias.</p>
+    <ul id="groups"></ul>
+  </details>
+  <div class="privacy-note"><svg class="ic" aria-hidden="true"><use href="#shield"/></svg><div>
+    <h3>Os arquivos ficam no dispositivo</h3>
+    <p>O Guido One não envia, move ou exclui seus arquivos. O resumo e o pedido à IA usam só totais por categoria, sem nomes ou caminhos. A sincronização entre dispositivos ainda não está ativa.</p>
+    <details><summary>Como funciona a leitura?</summary>
+      <p>Os botões abrem o seletor do navegador. Escolha a pasta correspondente, mesmo se estiver no OneDrive ou em uma unidade USB. O navegador pode usar a palavra “enviar” para permitir a leitura local. Se não puder selecionar a pasta principal, escolha uma subpasta. No Windows, prefira Chrome ou Edge.</p>
+      <p>O painel soma o tamanho informado de todos os arquivos visíveis, inclusive repetições. A contagem pode variar conforme as permissões e os itens disponíveis só na nuvem. O Windows pode baixar itens sob demanda. O seletor alternativo pode omitir itens inacessíveis sem avisar.</p>
+      <p>Cada ocorrência além da primeira com o mesmo nome e tamanho conta como uma possível repetição. Trocar uma pasta substitui apenas sua leitura no painel. Recarregar ou limpar o painel descarta o inventário desta sessão.</p>
+    </details>
+  </div></div>
+</main>
+<dialog id="review" aria-labelledby="review-title">
+  <div class="heading-row"><h2 id="review-title">Revisar pedido à IA</h2><button id="close-review" aria-label="Fechar" class="icon-btn" type="button"><svg class="ic" aria-hidden="true"><use href="#close"/></svg></button></div>
+  <p>Edite o texto se quiser. Ao abrir o ChatGPT, cole o pedido na conversa e envie.</p>
+  <textarea id="draft" rows="7" spellcheck="true" aria-label="Pedido para o ChatGPT"></textarea>
+  <div class="review-actions"><button type="button" id="copy-review" class="primary"><svg class="ic" aria-hidden="true"><use href="#copy"/></svg> Copiar e abrir ChatGPT</button><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="subtle">Só abrir ChatGPT <svg class="ic" aria-hidden="true"><use href="#up"/></svg></a></div>
+  <p role="status" id="copy-status"></p>
+</dialog>
+</body></html>

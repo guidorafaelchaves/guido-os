@@ -2,8 +2,23 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Central de Controle | Guido OS</title>
 <style>
 :root{color-scheme:dark;--bg:#0b0f14;--panel:#131d26;--text:#edf3f8;--muted:#b3c1ce;--line:#35434f;--accent:#93e5d4;--gold:#e2c07b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#19313a 0%,transparent 52%),var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}main,nav{max-width:1080px;margin:auto;padding:20px clamp(16px,5vw,45px)}nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}nav a{padding:8px 13px;border-radius:8px}.current{background:var(--panel);border:1px solid var(--line)}a{color:var(--accent);text-underline-offset:.19em}h1{font-size:clamp(2.2rem,6vw,4.5rem);margin:.14em 0 .25em;line-height:1.05}h2,h3{line-height:1.2}h3{font-size:1.1rem;margin:.3em 0}.eyebrow{color:var(--gold);letter-spacing:.13em;font-size:.83rem;font-weight:700}p{margin:.6em 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;margin:24px 0}.panel{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.btn,select,textarea{font:inherit;border-radius:8px;border:1px solid var(--line);padding:10px 12px;background:#10232a;color:var(--text)}.btn{text-decoration:none;display:inline-block;cursor:pointer}.btn.primary{background:var(--accent);color:#102a27;font-weight:750;border-color:transparent}label{display:grid;gap:5px}textarea{width:100%;margin:8px 0;min-height:8em}details{margin-top:12px}summary{cursor:pointer}small{color:var(--muted)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-</style></head><body>
-<nav aria-label="Abas do Guido OS"><a href="./">Guido OS · Início</a><a class="current" href="./central.html" aria-current="page">Central de Controle</a></nav>
+</style>  <link rel="icon" href="./marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./barra.css">
+  <script src="./barra.js" defer></script>
+<style>.panel{min-width:0;overflow-wrap:anywhere}.actions label,.actions select{max-width:100%}</style>
+</head><body>
+<div class="cs-bar">
+  <div class="cs-inner">
+    <a class="cs-logo" href="./" aria-label="Guido CS • Portal"><img src="./marca.svg" alt="" width="35" height="35"><span>Guido <b>CS</b></span></a>
+    <div class="cs-links" role="navigation" aria-label="Guido CS">
+      <a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>Portal</a>
+      <a href="./guido-one.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></svg>Guido One</a>
+      <a href="./comandos.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 6 6 6-6 6m8 0h7"/></svg>Comandos</a>
+      <a href="./central.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/></svg><span>Central<span class="cs-long"> de Controle</span></span></a>
+    </div>
+    <div class="cs-end"><span class="cs-time" title="Horário de Recife"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M12 7v5l3.5 2"/></svg><time></time></span><span class="cs-monogram" aria-hidden="true">GC</span></div>
+  </div>
+</div>
 <main>
 <header><div class="eyebrow">GUIDO OS · PAINEL DE OPERAÇÃO</div><h1>Central de Controle</h1><p>Da agenda ao caixa: veja o que exige atenção, confira a fonte e registre a próxima ação.</p><div class="actions"><a class="btn primary" href="https://guido-central-missoes.guidorafaelchaves.chatgpt.site/">Abrir painel privado</a><a class="btn" href="#dot">Preparar análise no Dot</a></div></header>
 <div class="grid" aria-label="Áreas da Central">
